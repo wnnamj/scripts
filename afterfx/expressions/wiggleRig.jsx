@@ -17,6 +17,12 @@ var selectedLayer = comp.selectedLayers;
 
 function wiggleRig() {
     app.beginUndoGroup("create wiggle rig");
+
+    var currentLayer = selectedLayer[0].property("Transform");
+    var currentLayerPos = currentLayer.property("Position");
+        currentLayerPos.dimensionsSeparated = false;
+        currentLayerPos.expression = 'var $nullController = thisComp.layer("▣ globalControl");\nvar $f = $nullController.effect("freq")("Slider");\nvar $a = $nullController.effect("amp")("Slider");\r\rwiggle($f, $a);'
+
     app.endUndoGroup();
 }
 
