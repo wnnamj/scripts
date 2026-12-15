@@ -1,0 +1,8 @@
+var $f = 2;
+var $a = 40;
+var $secondsToLoop = 3;
+var $t = time % $secondsToLoop;
+var $wiggle1 = wiggle($f, $a, 1, 0.5, $t);
+var $wiggle2 = wiggle($f, $a, 1, 0.5, $t - $secondsToLoop);
+
+linear($t, 0,  $secondsToLoop, $wiggle1, $wiggle2);

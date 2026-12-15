@@ -1,0 +1,5 @@
+var $nullController = thisComp.layer("▣ globalControl");
+var $f = $nullController.effect("freq")("Slider");
+var $a = $nullController.effect("amp")("Slider");
+
+wiggle($f, $a);

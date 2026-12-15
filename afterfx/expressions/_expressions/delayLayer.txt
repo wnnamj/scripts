@@ -1,0 +1,5 @@
+var $nullController = thisComp.layer("▣ globalControl");
+var $timeDelay = $nullController.effect("delay")("Slider") * thisComp.frameDuration;
+var $delayedProperty = ;
+
+$delayedProperty.valueAtTime(time - $timeDelay);

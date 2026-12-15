@@ -1,0 +1,8 @@
+var $transition = effect("fade")("Slider"); // fade time in frames
+var $tSecs = $transition / ( 1 / thisComp.frameDuration);
+
+if (marker.numKeys < 2) {
+	linear(time, inPoint, inPoint + $tSecs, 0, 100) - linear(time, outPoint - $tSecs, outPoint, 0, 100); // (inpoint - outpoint);
+  } else {
+	linear(time, inPoint, marker.key(1).time, 0, 100) - linear(time, marker.key(2).time, outPoint, 0, 100);
+}

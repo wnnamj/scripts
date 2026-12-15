@@ -1,0 +1,3 @@
+if ([INPUT] >= [VALUE]) {
+	[VALUE];
+} else [VALUE];

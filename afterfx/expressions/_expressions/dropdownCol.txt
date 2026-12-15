@@ -1,0 +1,6 @@
+var $dropdown = thisComp.layer("▣ globalControl").effect("colour")("Menu");
+var $col01 = hexToRgb('#00000');
+var $col02 = hexToRgb('#ffffff');
+
+if ($dropdown == 1) {$col01}
+	else if ($dropdown == 2) {$col02}

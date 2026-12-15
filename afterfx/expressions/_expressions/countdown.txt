@@ -1,0 +1,6 @@
+st = 180;
+t = st - time;
+c = timeToTimecode(t);
+c = c.substring(3,8);
+
+c

@@ -1,0 +1,1 @@
+if (transform.xRotation < -90  && transform.xRotation > -270) {0} else {100}

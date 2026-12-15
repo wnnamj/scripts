@@ -1,0 +1,1 @@
+const srcTxt = thisComp.layer(SOURCE TEXT LAYER).text.sourceText;const setTxt = srcTxt;srcTxt.style	.setText(setTxt)	.setFont(PRIMARY FONT)	.setFont(SECONDARY FONT, effect("txtIn")("Slider"), effect("txtOut")("Slider"))	.setFillColor(hexToRgb('ffffff'), effect("txtIn")("Slider"), effect("txtOut")("Slider"))

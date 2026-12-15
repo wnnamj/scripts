@@ -1,0 +1,6 @@
+var $speed = 10; // number of frames
+var $n = Math.sin(time * $speed);
+
+if ($n <= 0) {
+	0
+} else 100;

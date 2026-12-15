@@ -1,0 +1,4 @@
+var $checkBox = ;
+
+if ($checkBox == 1) 100
+  else 0;
