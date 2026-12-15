@@ -31,6 +31,7 @@ function newAltNull() {
 
         function createAltNull (nullLayerName, nullPosValue, nullInPoint, nullOutPoint) {
             var nullCtrlFFX = new File("~/Documents/Projects/repositories/scripts/afterfx/altNative/altNulls.ffx");
+
             var shapeLayer = comp.layers.addShape();
                 shapeLayer.guideLayer = true;
                 shapeLayer.name = nullLayerName;
@@ -39,6 +40,7 @@ function newAltNull() {
                 shapeLayer.applyPreset(nullCtrlFFX);
                 shapeLayer.inPoint = nullInPoint;
                 shapeLayer.outPoint = nullOutPoint;
+
             var shapeLayerPos = shapeLayer.property("Transform").property("Position");
                 shapeLayerPos.setValue(nullPosValue);
                 shapeLayerPos.dimensionsSeparated = true;
@@ -46,7 +48,6 @@ function newAltNull() {
             var shapeGroup = shapeLayer.property("Contents").addProperty("ADBE Vector Group");
                 shapeGroup.name = nullName;
                 
-
             var nullVisibility = shapeGroup.property("ADBE Vector Transform Group").property("ADBE Vector Group Opacity");
                 nullVisibility.expression = 'try{\n\tvar $checkBox = effect("altNull")("visible");\n\tif ($checkBox == 1) 100\n\t\telse 0;\n} catch (e) { value };';
 
@@ -73,6 +74,15 @@ function newAltNull() {
             var strokeGroupDash = strokeGroup.property("ADBE Vector Stroke Dashes").addProperty("ADBE Vector Stroke Dash 1");
                 strokeGroupDash.setValue(7);
 
+            var parentLayer = shapeLayer; // or comp.layer(1), etc.  
+
+            for (var i = 0; i < selectedLayer.length; i++) {  
+                if (selectedLayer[i] !== parentLayer) {  
+                    selectedLayer[i].parent = parentLayer;  
+                }  
+            }  
+
+
             app.executeCommand(2387);
         }
 
@@ -84,7 +94,9 @@ function newAltNull() {
             var selLayerNull = nullName + "-" + selectedLayer[0].name;
             createAltNull(selLayerNull, nullPos, selectedLayer[0].inPoint, selectedLayer[0].outPoint);
         }
+
     }
+
     app.endUndoGroup();
 }
 
