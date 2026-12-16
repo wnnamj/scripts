@@ -74,6 +74,16 @@ function newAltNull() {
             var strokeGroupDash = strokeGroup.property("ADBE Vector Stroke Dashes").addProperty("ADBE Vector Stroke Dash 1");
                 strokeGroupDash.setValue(7);
 
+            if (selectedLayer.length > 0) {  
+                var top = selectedLayer[0];
+                for (var i = 1; i < selectedLayer.length; i++) {  
+                    if (selectedLayer[i].index < top.index) top = selectedLayer[i];
+                }  
+                shapeLayer.moveBefore(top);
+            } else {  
+                shapeLayer.moveToBeginning();
+            }
+
             var parentLayer = shapeLayer;
 
             for (var i = 0; i < selectedLayer.length; i++) {
